@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfil | Ingenierias S.A.S</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../inicio/index.css">
+  <link rel="stylesheet" href="perfiles.css">
+  <style>
+    .perfil-hoja {
+      max-width: 960px;
+      margin: 100px auto 0;
+      background: #fff;
+      padding: 64px;
+      border-radius: 18px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.12);
+      min-height: 60vh;
+      overflow: hidden;
+    }
+    .hoja-contenido {
+      display: flex;
+      gap: 36px;
+      align-items: center;
+    }
+    .hoja-foto img {
+      width: 240px;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid #e5e5e5;
+    }
+    .hoja-texto {
+      flex: 1;
+    }
+    .hoja-nombre {
+      font-size: 48px;
+      margin: 0 0 8px;
+      color: #0a003d;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+    .hoja-nivel {
+      font-weight: 700;
+      color: #1a0c7c;
+      font-size: 30px;
+      margin: 0;
+    }
+    .hoja-descripcion {
+      line-height: 1.6;
+      color: #111;
+      margin: 32px 0 0;
+      font-size: 18px;
+    }
+
+
+    .portafolio {
+      margin-top: 48px;
+      background: #fff;
+      border: 1px solid #e8e8f2;
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.06);
+    }
+    .portafolio-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .portafolio h3 {
+      margin: 0;
+      font-size: 22px;
+      color: #0a003d;
+    }
+    .btn-agregar {
+      background: linear-gradient(135deg, #1a0c7c, #4c2bff);
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      box-shadow: 0 10px 24px rgba(26, 12, 124, 0.25);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn-agregar:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 28px rgba(26, 12, 124, 0.32);
+    }
+    .portafolio-list {
+      display: grid;
+      gap: 18px;
+    }
+    .portafolio-empty {
+      margin: 0;
+      color: #555;
+      font-style: italic;
+    }
+    .portafolio-card {
+      background: #f9f9ff;
+      border: 1px solid #e0e0f0;
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.05);
+    }
+    .portafolio-card h4 {
+      margin: 0 0 6px;
+      color: #0a003d;
+      font-size: 20px;
+    }
+    .portafolio-link {
+      color: #1a0c7c;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .portafolio-link:hover {
+      text-decoration: underline;
+    }
+    .portafolio-carousel {
+      position: relative;
+      margin-top: 10px;
+    }
+    .carousel-window {
+      overflow: hidden;
+      border-radius: 10px;
+      background: #fff;
+      border: 1px solid #e6e6f3;
+    }
+    .carousel-track {
+      display: flex;
+      align-items: center;
+      transition: transform 0.3s ease;
+      width: 100%;
+    }
+    .carousel-track img {
+      width: 100%;
+      max-height: 260px;
+      height: 260px;
+      object-fit: contain;
+      flex: 0 0 100%;
+      display: block;
+      background: #fff;
+    }
+    .portafolio-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(10, 0, 61, 0.8);
+      color: #fff;
+      border: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 16px rgba(10, 0, 61, 0.28);
+    }
+    .portafolio-nav.prev { left: 10px; }
+    .portafolio-nav.next { right: 10px; }
+    .portafolio-actions {
+      margin-top: 12px;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .btn-eliminar {
+      background: #e53935;
+      color: #fff;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      box-shadow: 0 6px 16px rgba(229, 57, 53, 0.25);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn-eliminar:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(229, 57, 53, 0.32);
+    }
+    .portafolio-modal {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+    .portafolio-modal.active { display: flex; }
+    .modal-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+    }
+    .modal-dialog {
+      position: relative;
+      background: #fff;
+      padding: 24px;
+      border-radius: 14px;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.28);
+      max-width: 520px;
+      width: 92%;
+      z-index: 1;
+    }
+    .modal-dialog h4 {
+      margin: 0 0 14px;
+      color: #0a003d;
+    }
+    .modal-dialog label {
+      display: block;
+      font-weight: 600;
+      margin-top: 10px;
+      color: #0a003d;
+    }
+    .modal-dialog input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      margin-top: 6px;
+      font-size: 14px;
+    }
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+    .modal-actions button {
+      padding: 10px 14px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .modal-save {
+      background: #1a0c7c;
+      color: #fff;
+    }
+    .modal-cancel {
+      background: #f0f0f6;
+      color: #111;
+    }
+    .modal-close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: transparent;
+      border: none;
+      font-size: 22px;
+      cursor: pointer;
+      color: #555;
+    }
+    .modal-hint {
+      margin: 10px 0 0;
+      color: #666;
+      font-size: 13px;
+    }
+    .modal-error {
+      color: #b00020;
+      margin: 8px 0 0;
+      min-height: 18px;
+      font-weight: 600;
+    }
+    @media (max-width: 768px) {
+      .perfil-hoja {
+        margin: 40px 16px 0;
+        padding: 32px;
+      }
+      .hoja-contenido {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+      .hoja-foto img {
+        width: 200px;
+        height: 200px;
+      }
+      .hoja-nombre {
+        font-size: 34px;
+      }
+      .hoja-nivel {
+        font-size: 22px;
+      }
+      .hoja-descripcion {
+        text-align: center;
+      }
+    }
+  
+    /* Ajustes responsive globales perfiles */
+    .perfil-hoja {
+      max-width: min(960px, 95vw);
+      margin: 80px auto 0;
+      padding: clamp(32px, 5vw, 64px);
+    }
+    .hoja-contenido {
+      flex-wrap: wrap;
+      gap: clamp(18px, 4vw, 36px);
+    }
+    .hoja-foto img {
+      width: clamp(160px, 40vw, 240px);
+      height: clamp(160px, 40vw, 240px);
+    }
+    .hoja-texto {
+      width: 100%;
+    }
+    @media (max-width: 900px) {
+      .perfil-hoja {
+        margin: 60px 16px 0;
+        padding: clamp(24px, 6vw, 40px);
+      }
+      .hoja-contenido {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+      .hoja-descripcion {
+        text-align: center;
+        font-size: 17px;
+      }
+    }
+    @media (max-width: 540px) {
+      .hoja-nombre { font-size: 30px; }
+      .hoja-nivel { font-size: 20px; }
+      .hoja-descripcion { font-size: 16px; }
+      .perfil-hoja { margin-top: 50px; }
+    }
+
+  </style>
+</head>
+
+<body>
+  <!-- ===== HEADER PROFESIONAL ===== -->
+  <header>
+    <div class="logo">
+      <a href="../index.html" class="logo-link">
+        <img src="../img/BLANCO.png" alt="Logo Ingenierias S.A.S"></a>
+    </div>
+
+    <button id="menu-toggle" class="menu-toggle" aria-label="Abrir menu">&#9776;</button>
+
+    <nav id="nav-menu">
+      <ul id="menu-list">
+        <li><a href="../index.html">Inicio</a></li>
+        <li><a href="../somos/nosotros.html">Quienes Somos</a></li>
+        <li class="dropdown">
+          <a href="#" class="dropdown-toggle">Servicios </a>
+          <ul class="submenu">
+            <li><a href="../servicios/analitica.html">Analitica</a></li>
+            <li><a href="../servicios/basededatos.html">Base de Datos</a></li>
+            <li><a href="../servicios/ciberseguridad.html">Ciberseguridad</a></li>
+            <li><a href="../servicios/inteligencia.html">Inteligencia Artificial</a></li>
+            <li><a href="../servicios/videojuegos.html">Videojuegos</a></li>
+            <li><a href="../servicios/metaverso.html">Metaverso</a></li>
+            <li><a href="../servicios/realidadvirtual.html">Realidad Virtual</a></li>
+            <li><a href="../servicios/programacion.html">Programacion</a></li>
+          </ul>
+        </li>
+        <li><a href="../somos/perfiles.html">Perfiles</a></li>
+        <li><a href="../blog.html">Blog</a></li>
+        <li><a href="../inicio/Contacto.html">Contactanos</a></li>
+      </ul>
+    </nav>
+
+    <div id="menu-overlay"></div>
+  </header>
+
+  <main class="perfil-hoja">
+    <div class="hoja-contenido">
+      <div class="hoja-foto">
+        <img src="../img/cordero IA.png" alt="Foto de Santiago Cordero">
+      </div>
+      <div class="hoja-texto">
+        <h2 class="hoja-nombre">Santiago Cordero</h2>
+        <p class="hoja-nivel">Ingenieria de Sistemas</p>
+      </div>
+    </div>
+    <p class="hoja-descripcion">
+      Graduado de Ciencia de la Computación e Inteligencia Artificial con sólida formación en desarrollo de software, ciberseguridad y análisis de datos. Cuento con experiencia práctica en la creación de soluciones tecnológicas, diseño de lenguajes específicos (DSL), procesamiento de datos, modelado con ANTLR y construcción de aplicaciones utilizando Python, JavaScript, C++ y SQL.<br><br>
+
+      He participado en proyectos de investigación y desarrollo relacionados con machine learning, procesamiento de señales, autómatas, simulación de sistemas y diseño de modelos de datos empresariales. Mi enfoque combina fundamentos teóricos de la computación con aplicaciones reales en software, IA y automatización.<br><br>
+
+      Apasionado por la innovación y la ingeniería, he trabajado en el diseño de gramáticas para lenguajes formales, simuladores interactivos, visualización de datos y herramientas educativas que integran conceptos avanzados de algoritmos, estructuras de datos y bases de datos.
+    </p>
+
+    <section class="portafolio">
+      <div class="portafolio-header">
+        <h3>Portafolio</h3>
+        <button id="add-project-btn" class="btn-agregar" type="button">Agregar proyecto</button>
+      </div>
+      <div id="portfolio-list" class="portafolio-list">
+        <p class="portafolio-empty">Aun no hay proyectos. Usa "Agregar proyecto" para añadirlos.</p>
+      </div>
+    </section>
+
+  </main>
+
+
+
+  <div id="portfolio-modal" class="portafolio-modal" aria-hidden="true">
+    <div class="modal-overlay" data-close></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="portfolio-modal-title">
+      <button class="modal-close" type="button" data-close>&times;</button>
+      <h4 id="portfolio-modal-title">Agregar proyecto</h4>
+      <form id="portfolio-form">
+        <label>Titulo
+          <input type="text" name="titulo" required placeholder="Nombre del proyecto">
+        </label>
+        <label>Link
+          <input type="url" name="link" required placeholder="https://...">
+        </label>
+        <label>Foto 1 (archivo)
+          <input type="file" name="foto1" accept="image/*" required>
+        </label>
+        <label>Foto 2 (archivo)
+          <input type="file" name="foto2" accept="image/*" required>
+        </label>
+        <label>Foto 3 (archivo)
+          <input type="file" name="foto3" accept="image/*" required>
+        </label>
+        <label>Foto 4 (archivo)
+          <input type="file" name="foto4" accept="image/*" required>
+        </label>
+        <label>Foto 5 (archivo)
+          <input type="file" name="foto5" accept="image/*" required>
+        </label>
+        <label>Clave
+          <input type="password" name="clave" required placeholder="Apellido100">
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="modal-cancel" data-close>Cancelar</button>
+          <button type="submit" class="modal-save">Guardar</button>
+        </div>
+        <p class="modal-hint">Clave requerida: apellido100 (para este perfil: cordero100).</p>
+        <p class="modal-error" id="portfolio-error"></p>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- ===== FOOTER PROFESIONAL INGENIERIAS S.A.S ===== -->
+  <footer class="footer-card">
+    <div class="footer-left">
+      <img src="../img/BLANCO.png" alt="Logo Ingenier&iacute;as S.A.S" class="footer-logo">
+    </div>
+
+    <div class="footer-center">
+      <h3>FERNANDO BENAVIDES</h3>
+      <p class="cargo">Gerencia</p>
+      <p class="linea-info">✉️ tecnologias@ingenieriassas.com</p>
+    </div>
+
+    <div class="footer-right">
+      <p class="linea-info">📞 +57 320 3685345</p>
+      <p class="linea-info">🌐 www.ingenieriassas.com</p>
+      <p class="linea-info">🏢 Calle 169 No. 45A-96</p>
+    </div>
+  </footer>
+
+  <div class="footer-bottom">
+    &copy; 2025 Ingenier&iacute;as S.A.S - Todos los derechos reservados
+  </div>
+
+  
+
+  <script>
+    (function() {
+      const expectedKey = 'cordero100';
+      const modal = document.getElementById('portfolio-modal');
+      const openBtn = document.getElementById('add-project-btn');
+      const form = document.getElementById('portfolio-form');
+      const list = document.getElementById('portfolio-list');
+      const errorBox = document.getElementById('portfolio-error');
+
+      if (!modal || !openBtn || !form || !list) return;
+
+      const closeElements = modal.querySelectorAll('[data-close]');
+
+      function toggleModal(show) {
+        if (show) {
+          modal.classList.add('active');
+          modal.setAttribute('aria-hidden', 'false');
+        } else {
+          modal.classList.remove('active');
+          modal.setAttribute('aria-hidden', 'true');
+        }
+      }
+
+      openBtn.addEventListener('click', () => toggleModal(true));
+      closeElements.forEach(el => el.addEventListener('click', () => toggleModal(false)));
+      modal.addEventListener('click', (e) => {
+        if (e.target.classList.contains('modal-overlay')) toggleModal(false);
+      });
+
+      function showError(msg) {
+        errorBox.textContent = msg;
+      }
+
+      function ensureEmptyMessage() {
+        if (!list.querySelector('.portafolio-card')) {
+          const p = document.createElement('p');
+          p.className = 'portafolio-empty';
+          p.textContent = 'Aun no hay proyectos. Usa "Agregar proyecto" para añadirlos.';
+          list.appendChild(p);
+        }
+      }
+
+      function readFile(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = () => reject();
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function updateCarousel(carousel) {
+        const track = carousel.querySelector('.carousel-track');
+        const total = track.children.length;
+        let current = parseInt(carousel.dataset.current || '0', 10);
+        if (current >= total) current = 0;
+        if (current < 0) current = total - 1;
+        carousel.dataset.current = current;
+        track.style.transform = `translateX(-${current * 100}%)`;
+      }
+
+      function moveCarousel(carousel, direction) {
+        const track = carousel.querySelector('.carousel-track');
+        const total = track.children.length;
+        let current = parseInt(carousel.dataset.current || '0', 10);
+        current = (current + direction + total) % total;
+        carousel.dataset.current = current;
+        updateCarousel(carousel);
+      }
+
+      function createCard(data) {
+        const card = document.createElement('div');
+        card.className = 'portafolio-card';
+        card.innerHTML = `
+          <h4>${data.title}</h4>
+          <a class="portafolio-link" href="${data.link}" target="_blank" rel="noopener">Ver enlace</a>
+          <div class="portafolio-carousel" data-current="0">
+            <button class="portafolio-nav prev" type="button">&#10094;</button>
+            <div class="carousel-window">
+              <div class="carousel-track">
+                ${data.photos.map(src => `<img src="${src}" alt="${data.title}">`).join('')}
+              </div>
+            </div>
+            <button class="portafolio-nav next" type="button">&#10095;</button>
+          </div>
+          <div class="portafolio-actions">
+            <button class="btn-eliminar" type="button">Eliminar</button>
+          </div>
+        `;
+
+        const carousel = card.querySelector('.portafolio-carousel');
+        card.querySelector('.portafolio-nav.prev').addEventListener('click', () => moveCarousel(carousel, -1));
+        card.querySelector('.portafolio-nav.next').addEventListener('click', () => moveCarousel(carousel, 1));
+        updateCarousel(carousel);
+
+        const deleteBtn = card.querySelector('.btn-eliminar');
+        deleteBtn.addEventListener('click', () => {
+          const clave = prompt('Ingresa la clave para eliminar (apellido100):');
+          if (clave === null) return;
+          if (clave.trim().toLowerCase() !== expectedKey) {
+            alert('Clave incorrecta.');
+            return;
+          }
+          card.remove();
+          ensureEmptyMessage();
+        });
+
+        return card;
+      }
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const formData = new FormData(form);
+        const clave = (formData.get('clave') || '').trim().toLowerCase();
+        if (clave !== expectedKey) {
+          showError('Clave incorrecta. Usa apellido100.');
+          return;
+        }
+        const title = (formData.get('titulo') || '').trim();
+        const link = (formData.get('link') || '').trim();
+        if (!title || !link) {
+          showError('Completa t?tulo y link.');
+          return;
+        }
+
+        const fileInputs = form.querySelectorAll('input[type="file"]');
+        const files = [];
+        for (const input of fileInputs) {
+          const file = input.files[0];
+          if (!file) {
+            showError('Selecciona las 5 fotos.');
+            return;
+          }
+          files.push(file);
+        }
+
+        Promise.all(files.map(readFile)).then((photos) => {
+          list.querySelector('.portafolio-empty')?.remove();
+          const card = createCard({ title, link, photos });
+          list.appendChild(card);
+          form.reset();
+          showError('');
+          toggleModal(false);
+        }).catch(() => {
+          showError('Error al leer las fotos.');
+        });
+      });
+    })();
+  </script>
+
+  <div id="chatbot-placeholder"></div>
+
+  <link rel="stylesheet" href="../chatbot/chatbot.css">
+  <script src="../inicio/index.js"></script>
+  <script src="../chatbot/chatbot.js" defer></script>
+  <script src="../shared-header.js" defer></script>
+</body>
+</html>

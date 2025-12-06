@@ -1,0 +1,284 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Base de Datos | Ingenierías S.A.S</title>
+  <link rel="stylesheet" href="../inicio/index.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    .servicio-detalle {
+      position: relative;
+      height: 100vh;
+      background: url("../img/Bases-de-datos-como-Servicio-1.jpeg") center/cover no-repeat;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+      overflow: hidden;
+      background-attachment: scroll; /* Para efecto parallax */
+    }
+
+    .servicio-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+    }
+
+    .servicio-info {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+      padding: 20px;
+      animation: fadeInUp 1.5s ease;
+    }
+
+    .servicio-info h2 {
+      font-size: 48px;
+      color: #29ABE2;
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+
+    .servicio-info h3 {
+      font-size: 24px;
+      margin-bottom: 15px;
+      font-weight: 600;
+    }
+
+    .servicio-info p {
+      font-size: 18px;
+      line-height: 1.6;
+      color: #f1f1f1;
+    }
+
+    .consulta {
+      background: linear-gradient(90deg, #01002E 0%, #1A0C7C 50%, #3400A8 100%);
+      color: white;
+      text-align: center;
+      padding: 80px 20px;
+    }
+
+    .consulta h3 {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #29ABE2;
+    }
+
+    .consulta p {
+      font-size: 18px;
+      margin-bottom: 25px;
+    }
+
+    .btn-wsp {
+      background: #29ABE2;
+      color: #01002E;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 12px 30px;
+      border-radius: 25px;
+      transition: 0.3s;
+    }
+
+    .btn-wsp:hover {
+      background: #fff;
+      color: #01002E;
+    }
+
+    .map-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 40px;
+    }
+
+    .map-container iframe {
+      width: 400px;
+      height: 250px;
+      border-radius: 20px;
+      border: 2px solid #29ABE2;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.4);
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(50px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==================================================
+       BOTÓN WHATSAPP + BURBUJA ANIMADA (NUEVO)
+       ================================================== */
+
+    .wsp-container {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 999999;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .wsp-bubble {
+      background: white;
+      color: #01002E;
+      padding: 12px 20px;
+      border-radius: 14px;
+      max-width: 260px;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.35);
+      animation: pulse 1.3s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+
+    .wsp-btn {
+      width: 60px;
+      height: 60px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+      transition: 0.3s;
+    }
+
+    .wsp-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .wsp-btn img {
+      width: 35px;
+      height: 35px;
+    }
+
+  </style>
+
+  <link rel="stylesheet" href="../inicio/index.css">
+</head>
+
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <div class="logo">
+    <a href="../index.html" class="logo-link">
+      <img src="../img/BLANCO.png" alt="Logo Ingenierías S.A.S"></a>
+  </div>
+
+  <button id="menu-toggle" class="menu-toggle" aria-label="Abrir menu">&#9776;</button>
+
+  <nav id="nav-menu">
+    <ul id="menu-list">
+      <li><a href="../index.html">Inicio</a></li>
+      <li><a href="../somos/nosotros.html">Quiénes Somos</a></li>
+
+      <li class="dropdown">
+        <a href="#" class="dropdown-toggle">Servicios ▾</a>
+        <ul class="submenu">
+          <li><a href="analitica.html">Analítica</a></li>
+          <li><a href="basededatos.html">Base de Datos</a></li>
+          <li><a href="ciberseguridad.html">Ciberseguridad</a></li>
+          <li><a href="inteligencia.html">Inteligencia Artificial</a></li>
+          <li><a href="videojuegos.html">Videojuegos</a></li>
+          <li><a href="metaverso.html">Metaverso</a></li>
+          <li><a href="realidadvirtual.html">Realidad Virtual</a></li>
+          <li><a href="programacion.html">Programación</a></li>
+        </ul>
+      </li>
+
+      <li><a href="../somos/perfiles.html">Perfiles</a></li>
+      <li><a href="../blog.html">Blog</a></li>
+      <li><a href="../inicio/Contacto.html">Contáctanos</a></li>
+    </ul>
+  </nav>
+
+  <div id="menu-overlay"></div>
+</header>
+
+<script src="../inicio/index.js"></script>
+
+<section class="servicio-detalle">
+  <div class="servicio-overlay"></div>
+  <div class="servicio-info">
+    <h2>Base de Datos</h2>
+    <h3>¿Qué ofrecemos?</h3>
+    <p>
+      Ofrecemos soluciones integrales en gestión de bases de datos que garantizan el almacenamiento, integridad y seguridad de la información empresarial.
+      Nos enfocamos en optimizar el rendimiento, la disponibilidad y la escalabilidad de los sistemas, implementando tecnologías modernas
+      como bases de datos relacionales y no relacionales. Aseguramos una administración eficiente que respalda la toma de decisiones y la continuidad operativa.
+    </p>
+  </div>
+</section>
+
+
+
+<!-- ===== WHATSAPP FLOAT ===== -->
+<div class="wsp-container">
+  <div class="wsp-bubble">
+    <strong>Consulta con un asesor</strong><br>
+    ¡Estamos aquí para ayudar! Contáctate y empecemos un proceso juntos.
+  </div>
+
+  <a href="https://wa.me/573203685345" class="wsp-btn" target="_blank">
+    <img src="../img/WhatsApp_icon.png" alt="WhatsApp">
+  </a>
+</div>
+
+<footer class="footer-card">
+  <div class="footer-left">
+    <img src="../img/BLANCO.png" alt="Logo Ingenierías S.A.S" class="footer-logo">
+  </div>
+
+  <div class="footer-center">
+    <h3>Ingeniera S.A.S</h3>
+    <p>📧 tecnologias@ingenieriassas.com</p>
+  </div>
+
+  <div class="footer-right">
+    <p>📞 +57 320 3685345</p>
+    <p>🌐 www.ingenieriassas.com</p>
+    <p>🏢 Calle 169 No. 45A-96</p>
+  </div>
+</footer>
+
+<div class="footer-bottom">
+  © 2025 Ingenierías S.A.S - Todos los derechos reservados
+</div>
+
+<style>
+/* Footer mejorado */
+.footer-card {
+  background-color: #01002E;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  padding: 50px 80px;
+  flex-wrap: wrap;
+  text-align: center;
+}
+</style>
+
+<!-- Chatbot -->
+<div id="chatbot-placeholder"></div>
+<link rel="stylesheet" href="../chatbot/chatbot.css">
+<script src="../chatbot/chatbot.js"></script>
+<script src="../shared-header.js" defer></script>
+
+
+  });
+</script>
+
+</body>
+</html>

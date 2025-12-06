@@ -1,0 +1,163 @@
+/* Banner de perfiles */
+.banner-perfil {
+  --perfil-banner-image: url("../img/banner-perfiles.png");
+  position: relative;
+  min-height: 480px;
+  padding: 240px 20px 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+  background-color: #01002e;
+  background-image: linear-gradient(135deg, rgba(1, 0, 46, 0.85), rgba(1, 0, 46, 0.78)), var(--perfil-banner-image);
+  background-size: cover;
+  background-position: center top;
+  margin-top: -90px;
+}
+
+.banner-card {
+  background: rgba(41, 171, 226, 0.68);
+  padding: 32px;
+  max-width: 960px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(4px);
+}
+
+.banner-card h2 {
+  margin: 0 0 12px;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.banner-card .descripcion-equipo {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .banner-perfil {
+    padding: 150px 16px 90px;
+    min-height: 360px;
+  }
+
+  .banner-card {
+    padding: 24px;
+  }
+
+  .banner-card h2 {
+    font-size: 26px;
+  }
+
+  .banner-card .descripcion-equipo {
+    font-size: 16px;
+  }
+}
+
+/* Tarjetas de perfiles (override) */
+.perfiles-section {
+  padding: 80px 20px 120px;
+}
+
+.perfiles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 30px;
+  justify-items: center;
+}
+
+.perfil-card {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  padding: 90px 22px 32px;
+  border-radius: 22px;
+  background: linear-gradient(145deg, rgba(255,255,255,0.08), rgba(41,171,226,0.1));
+  border: 1px solid rgba(255,255,255,0.12);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+  backdrop-filter: blur(6px);
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.perfil-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 16px 38px rgba(0,0,0,0.45);
+  border-color: rgba(41,171,226,0.35);
+}
+
+.perfil-foto {
+  position: absolute;
+  top: -55px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4px solid rgba(41,171,226,0.6);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+  background: #01002e;
+}
+
+.perfil-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.perfil-nombre {
+  margin-top: 20px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.perfil-nivel {
+  margin-top: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #b5e8ff;
+  letter-spacing: 0.2px;
+}
+
+.btn-ver-mas {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #29abe2, #1a7bbf);
+  color: #01002e;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+  border: 1px solid rgba(255,255,255,0.2);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.25);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.btn-ver-mas:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 20px rgba(0,0,0,0.35);
+  filter: brightness(1.05);
+}
+
+@media (max-width: 600px) {
+  .perfiles-section {
+    padding: 60px 16px 90px;
+  }
+
+  .perfil-card {
+    padding: 80px 18px 28px;
+  }
+
+  .perfil-nombre {
+    font-size: 18px;
+  }
+
+  .perfil-nivel {
+    font-size: 14px;
+  }
+}

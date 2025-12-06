@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfil | Ingenierias S.A.S</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../inicio/index.css">
+  <link rel="stylesheet" href="perfiles.css">
+  <style>
+    .perfil-hoja {
+      max-width: 960px;
+      margin: 100px auto 0;
+      background: #fff;
+      padding: 64px;
+      border-radius: 18px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.12);
+      min-height: 60vh;
+      overflow: hidden;
+    }
+    .hoja-contenido {
+      display: flex;
+      gap: 36px;
+      align-items: center;
+    }
+    .hoja-foto img {
+      width: 240px;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid #e5e5e5;
+    }
+    .hoja-texto {
+      flex: 1;
+    }
+    .hoja-nombre {
+      font-size: 48px;
+      margin: 0 0 8px;
+      color: #0a003d;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+    .hoja-nivel {
+      font-weight: 700;
+      color: #1a0c7c;
+      font-size: 30px;
+      margin: 0;
+    }
+    .hoja-descripcion {
+      line-height: 1.6;
+      color: #111;
+      margin: 32px 0 0;
+      font-size: 18px;
+    }
+    @media (max-width: 768px) {
+      .perfil-hoja {
+        margin: 40px 16px 0;
+        padding: 32px;
+      }
+      .hoja-contenido {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+      .hoja-foto img {
+        width: 200px;
+        height: 200px;
+      }
+      .hoja-nombre {
+        font-size: 34px;
+      }
+      .hoja-nivel {
+        font-size: 22px;
+      }
+      .hoja-descripcion {
+        text-align: center;
+      }
+    }
+  
+    /* Ajustes responsive globales perfiles */
+    .perfil-hoja {
+      max-width: min(960px, 95vw);
+      margin: 80px auto 0;
+      padding: clamp(32px, 5vw, 64px);
+    }
+    .hoja-contenido {
+      flex-wrap: wrap;
+      gap: clamp(18px, 4vw, 36px);
+    }
+    .hoja-foto img {
+      width: clamp(160px, 40vw, 240px);
+      height: clamp(160px, 40vw, 240px);
+    }
+    .hoja-texto {
+      width: 100%;
+    }
+    @media (max-width: 900px) {
+      .perfil-hoja {
+        margin: 60px 16px 0;
+        padding: clamp(24px, 6vw, 40px);
+      }
+      .hoja-contenido {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+      .hoja-descripcion {
+        text-align: center;
+        font-size: 17px;
+      }
+    }
+    @media (max-width: 540px) {
+      .hoja-nombre { font-size: 30px; }
+      .hoja-nivel { font-size: 20px; }
+      .hoja-descripcion { font-size: 16px; }
+      .perfil-hoja { margin-top: 50px; }
+    }
+
+  </style>
+</head>
+
+<body>
+  <!-- ===== HEADER PROFESIONAL ===== -->
+  <header>
+    <div class="logo">
+      <a href="../index.html" class="logo-link">
+        <img src="../img/BLANCO.png" alt="Logo Ingenierias S.A.S"></a>
+    </div>
+
+    <button id="menu-toggle" class="menu-toggle" aria-label="Abrir menu">&#9776;</button>
+
+    <nav id="nav-menu">
+      <ul id="menu-list">
+        <li><a href="../index.html">Inicio</a></li>
+        <li><a href="../somos/nosotros.html">Quienes Somos</a></li>
+        <li class="dropdown">
+          <a href="#" class="dropdown-toggle">Servicios </a>
+          <ul class="submenu">
+            <li><a href="../servicios/analitica.html">Analitica</a></li>
+            <li><a href="../servicios/basededatos.html">Base de Datos</a></li>
+            <li><a href="../servicios/ciberseguridad.html">Ciberseguridad</a></li>
+            <li><a href="../servicios/inteligencia.html">Inteligencia Artificial</a></li>
+            <li><a href="../servicios/videojuegos.html">Videojuegos</a></li>
+            <li><a href="../servicios/metaverso.html">Metaverso</a></li>
+            <li><a href="../servicios/realidadvirtual.html">Realidad Virtual</a></li>
+            <li><a href="../servicios/programacion.html">Programacion</a></li>
+          </ul>
+        </li>
+        <li><a href="../somos/perfiles.html">Perfiles</a></li>
+        <li><a href="../blog.html">Blog</a></li>
+        <li><a href="../inicio/Contacto.html">Contactanos</a></li>
+      </ul>
+    </nav>
+
+    <div id="menu-overlay"></div>
+  </header>
+
+  <main class="perfil-hoja">
+    <div class="hoja-contenido">
+      <div class="hoja-foto">
+        <img src="../img/Daniel IA.png" alt="Foto de Daniel Monta&ntilde;o">
+      </div>
+      <div class="hoja-texto">
+        <h2 class="hoja-nombre">Daniel Monta&ntilde;o</h2>
+        <p class="hoja-nivel">Ingenieria de Sistemas</p>
+      </div>
+    </div>
+    <p class="hoja-descripcion">
+      Ingeniero de Sistemas con formación sólida en desarrollo de software, capaz de integrar diferentes tecnologías, frameworks y arquitecturas para construir soluciones eficientes, seguras y escalables. Posee experiencia en desarrollo web, móvil y backend, utilizando herramientas como .NET, Angular, React Native, Node.js y bases de datos SQL Server, MySQL y Oracle.<br>
+
+Su perfil se destaca por una fuerte orientación a la calidad del código, la optimización de procesos y la implementación de buenas prácticas de desarrollo, incluyendo metodologías ágiles como SCRUM. Cuenta con experiencia en integración de APIs, despliegue de aplicaciones móviles en Google Play y App Store, diseño de módulos personalizados y gestión de versiones con GitHub.<br>
+
+Aporta al equipo una combinación de pensamiento analítico, capacidad de resolución de problemas y enfoque en resultados, sumado a una actitud proactiva, organizada y adaptable. Su constante interés por aprender nuevas tecnologías y patrones de arquitectura lo convierte en un profesional clave para proyectos de innovación y transformación digital.
+    </p>
+  </main>
+
+  <!-- ===== FOOTER PROFESIONAL INGENIERIAS S.A.S ===== -->
+  <footer class="footer-card">
+    <div class="footer-left">
+      <img src="../img/BLANCO.png" alt="Logo Ingenier&iacute;as S.A.S" class="footer-logo">
+    </div>
+
+    <div class="footer-center">
+      <h3>FERNANDO BENAVIDES</h3>
+      <p class="cargo">Gerencia</p>
+      <p class="linea-info">✉️ tecnologias@ingenieriassas.com</p>
+    </div>
+
+    <div class="footer-right">
+      <p class="linea-info">📞 +57 320 3685345</p>
+      <p class="linea-info">🌐 www.ingenieriassas.com</p>
+      <p class="linea-info">🏢 Calle 169 No. 45A-96</p>
+    </div>
+  </footer>
+
+  <div class="footer-bottom">
+    &copy; 2025 Ingenier&iacute;as S.A.S - Todos los derechos reservados
+  </div>
+
+  <div id="chatbot-placeholder"></div>
+
+  <link rel="stylesheet" href="../chatbot/chatbot.css">
+  <script src="../inicio/index.js"></script>
+  <script src="../chatbot/chatbot.js" defer></script>
+  <script src="../shared-header.js" defer></script>
+</body>
+</html>

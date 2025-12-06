@@ -1,0 +1,162 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiénes Somos | Ingenierías S.A.S</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet"> 
+  <link rel="stylesheet" href="/somos/nostros.css">
+</head>
+
+<body>
+  <!-- ===== HEADER con efecto LIQUID GLASS AZUL ===== -->
+<header>
+  <div class="logo">
+    <a href="../index.html" class="logo-link">
+      <img src="../img/BLANCO.png" alt="Logo Ingenierías S.A.S"></a>
+  </div>
+
+  <!-- Botón hamburguesa (solo móvil) -->
+  <button id="menu-toggle" class="menu-toggle" aria-label="Abrir menu">&#9776;</button>
+
+  <!-- Menú normal escritorio -->
+  <nav id="nav-menu" class="desktop-menu">
+    <ul>
+      <li><a href="../index.html">Inicio</a></li>
+      <li><a href="nosotros.html">Quiénes Somos</a></li>
+      <li><a href="../index.html#servicios-inicio">Servicios</a></li>
+      <li><a href="./perfiles.html">Perfiles</a></li>
+      <li><a href="../blog.html">Blog</a></li>
+      <li><a href="../inicio/Contacto.html">Contáctanos</a></li>
+    </ul>
+  </nav>
+
+  <!-- Menú lateral móvil -->
+  <nav id="mobile-nav" class="mobile-nav">
+    <ul>
+      <li><a href="../index.html">Inicio</a></li>
+      <li><a href="../nosotros.html">Quiénes Somos</a></li>
+      <li><a href="../index.html#servicios-inicio">Servicios</a></li>
+      <li><a href="./perfiles.html">Perfiles</a></li>
+      <li><a href="../blog.html">Blog</a></li>
+      <li><a href="../inicio/Contacto.html">Contáctanos</a></li>
+    </ul>
+  </nav>
+
+  <div id="menu-overlay" class="menu-overlay"></div>
+</header>
+
+
+  <!-- ===== CONTENIDO PRINCIPAL ===== -->
+  <section class="container">
+    <div class="about-header">
+      <div class="about-text">
+        <h2>Ingenierías S.A.S</h2>
+        <p>
+          Somos una empresa especializada en el desarrollo de soluciones tecnológicas que impulsan la transformación digital 
+          de las organizaciones. Diseñamos herramientas inteligentes que optimizan procesos, mejoran la productividad 
+          y fortalecen la competitividad de nuestros clientes.
+        </p>
+        <p>
+          Con una trayectoria basada en la innovación, la calidad y la confianza, nos destacamos por ofrecer servicios personalizados 
+          que combinan tecnología avanzada y visión estratégica para construir un futuro digital sostenible.
+        </p>
+        
+      </div>
+      <div class="about-image">
+        <img src="../img/empresa.jpg" alt="Imagen Corporativa">
+      </div>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <h3>Misión</h3>
+        <p>Desarrollar soluciones tecnológicas innovadoras que impulsen la transformación digital de nuestros clientes, 
+          mediante software personalizado y herramientas que optimicen sus procesos, mejoren su productividad 
+          y promuevan un crecimiento sostenible.</p>
+      </div>
+      <div class="card">
+        <h3>Visión</h3>
+        <p>Ser líderes en el sector de desarrollo de software e innovación tecnológica, reconocidos por nuestra capacidad 
+          para crear productos vanguardistas que transformen industrias, integren tecnologías emergentes 
+          y contribuyan al avance de la sociedad digital global.</p>
+      </div>
+      <div class="card">
+        <h3>Valores Corporativos</h3>
+        <p>Nuestro compromiso se fundamenta en la integridad, la excelencia, la innovación, la responsabilidad y el trabajo en equipo. 
+          Fomentamos una cultura organizacional centrada en el respeto, la colaboración y la mejora continua, 
+          asegurando el éxito de nuestros clientes y el desarrollo de nuestro talento humano.</p>
+      </div>
+    </div>
+
+    <div class="map-section">
+  <h3>Ubicación</h3>
+  <p>Encuéntranos en nuestras sedes principales en Bogotá y Chía.</p>
+
+  <!-- SELECTOR DE SEDES -->
+  <select id="sedesSelect" onchange="updateMap()" style="padding:10px; border-radius:10px; border:2px solid #29ABE2; font-weight:bold; margin-bottom:20px;">
+    <option value="4.673000,-74.050600">Sede Principal Chapinero </option>
+    <option value="4.757150,-74.045880">Calle 169 con 45A #96 – Bogotá</option>
+    <option value="4.586400,-74.162900">Kennedy – Calle 45 Sur #81G-30</option>
+    <option value="4.866140,-74.054300">Chía – Cundinamarca</option>
+  </select>
+
+  <div class="map-container">
+    <iframe id="mapFrame" src="https://www.google.com/maps?q=4.673000,-74.050600&hl=es&z=14&output=embed" allowfullscreen loading="lazy"></iframe>
+  </div>
+</div>
+
+<script>
+  function updateMap() {
+    const coords = document.getElementById("sedesSelect").value;
+    const map = document.getElementById("mapFrame");
+
+    map.src = `https://www.google.com/maps?q=${coords}&hl=es&z=16&output=embed`;
+  }
+</script>
+
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer-card">
+    <div class="footer-left">
+      <img src="../img/BLANCO.png" alt="Ingenierías S.A.S">
+    </div>
+    <div class="footer-center">
+      <h3>FERNANDO BENAVIDES</h3>
+      <p class="cargo">Gerencia</p>
+      <p class="linea-info">📧 tecnologias@ingenieriassas.com</p>
+    </div>
+    <div class="footer-right">
+      <p class="linea-info">📞 +57 320 3685345</p>
+      <p class="linea-info">🌐 www.ingenieriassas.com</p>
+      <p class="linea-info">🏢 Calle 169 No. 45A-96</p>
+    </div>
+  </footer>
+
+  <div class="footer-bottom">
+    <p>© 2025 Ingenierías S.A.S - Todos los derechos reservados</p>
+  </div>
+
+  <div id="chatbot-placeholder"></div>
+  <link rel="stylesheet" href="../chatbot/chatbot.css">
+  <script src="../chatbot/chatbot.js"></script>
+  <script src="../shared-header.js" defer></script>
+</body>
+
+<script>
+const menuToggle = document.getElementById("menu-toggle");
+const mobileNav = document.getElementById("mobile-nav");
+const overlay = document.getElementById("menu-overlay");
+
+menuToggle.addEventListener("click", () => {
+  mobileNav.classList.toggle("active");
+  overlay.classList.toggle("active");
+});
+
+overlay.addEventListener("click", () => {
+  mobileNav.classList.remove("active");
+  overlay.classList.remove("active");
+});
+</script>
+
+</html>
