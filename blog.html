@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel de Blogs | Ingenierías S.A.S</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./inicio/index.css">
+
+  <style>
+    /* ===== FIX SOLO PARA LA PÁGINA DE BLOG ===== */
+body.blog-page {
+  background: #01002E;          /* Fondo negro o el color que quieras */
+  overflow-x: hidden;        /* Evita que se vea nada fuera del ancho */
+}
+
+html {
+  overflow-x: hidden;        /* Por si algo se sale del body */
+}
+
+    .banner-blog {
+      margin: 0;
+      max-width: 100%;
+      min-height: 70vh;
+      padding: clamp(80px, 12vw, 140px) clamp(16px, 6vw, 48px);
+      background: linear-gradient(120deg, rgba(10, 0, 61, 0.65), rgba(26, 12, 124, 0.7)), url("./img/benner-blog.png") center/cover no-repeat;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+    .banner-blog::before,
+    .banner-blog::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      filter: blur(2px);
+    }
+    .banner-blog::before {
+      width: 260px;
+      height: 260px;
+      top: -40px;
+      left: -80px;
+    }
+    .banner-blog::after {
+      width: 220px;
+      height: 220px;
+      bottom: -60px;
+      right: -50px;
+    }
+    .banner-kicker {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    .banner-blog h2 {
+      margin: 0;
+      font-size: clamp(26px, 4vw, 38px);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .banner-blog p {
+      margin: 0 auto;
+      max-width: 720px;
+      font-size: clamp(15px, 2vw, 18px);
+      line-height: 1.6;
+    }
+    .blog-grid {
+      max-width: 1180px;
+      margin: 56px auto 80px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      padding: 0 16px;
+    }
+    .blog-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      background: #fff;
+      border: 1px solid #e8e8f2;
+      border-radius: 14px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+    }
+    .blog-image {
+      width: 100%;
+      background: #f4f4f9;
+      display: grid;
+      place-items: center;
+      height: clamp(200px, 38vw, 260px);
+    }
+    .blog-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .blog-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      justify-content: center;
+      background: #fff;
+    }
+    .blog-body h3 {
+      margin: 0;
+      color: #0a003d;
+      word-break: break-word;
+    }
+    .blog-body p {
+      margin: 0;
+      color: #333;
+      line-height: 1.5;
+      word-break: break-word;
+    }
+    .blog-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-start;
+    }
+    .blog-actions button {
+      border: none;
+      padding: 9px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      color: #fff;
+      min-width: 120px;
+    }
+    .btn-ver { background: #0a003d; }
+    .btn-editar { background: #1a0c7c; }
+    .btn-eliminar { background: #e53935; }
+    .btn-ver:hover { background: #13085c; }
+    .btn-editar:hover { background: #221197; }
+    .btn-eliminar:hover { background: #c62828; }
+    .btn-flotante {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1a0c7c, #4c2bff);
+      color: #fff;
+      font-size: 28px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.2);
+    }
+    .modal {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 999999 !important;
+    background: rgba(0,0,0,0.5);
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+    
+    .modal.active { display: flex; }
+    .modal-box {
+      background: #fff;
+      padding: 18px;
+      border-radius: 14px;
+      max-width: 520px;
+      width: 100%;
+      max-height: 85vh;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.2);
+      position: relative;
+      overflow-y: auto;
+      z-index: 999999;
+    }
+    .modal-close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: transparent;
+      border: none;
+      font-size: 20px;
+      cursor: pointer;
+    }
+    .view-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      max-width: min(900px, 92vw);
+      align-items: stretch;
+      width: 100%;
+      max-height: 85vh;
+    }
+    .view-image {
+      flex: 1 1 320px;
+      min-width: 260px;
+      background: #f4f4f9;
+      border-radius: 12px;
+      overflow: hidden;
+      min-height: 240px;
+      height: clamp(200px, 45vh, 320px);
+    }
+    /* View modal centered and clear of header */
+    #viewModal {
+      align-items: center;
+      justify-content: center;
+    }
+    #viewModal .modal-box {
+      max-width: min(920px, 94vw);
+      margin-top: 0;
+      max-height: 85vh;
+    }
+    .view-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .view-body {
+      flex: 1 1 320px;
+      min-width: 260px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      justify-content: center;
+    }
+    .view-body h3 { margin: 0; color: #0a003d; }
+    .view-body p { margin: 0; color: #333; line-height: 1.6; }
+    @media (max-width: 768px) {
+      .banner-blog {
+        min-height: 60vh;
+      }
+      .blog-card {
+        border-radius: 12px;
+      }
+      .blog-image { height: 210px; }
+      .blog-actions { flex-wrap: wrap; }
+      .view-box {
+        flex-direction: column;
+        flex-wrap: wrap;
+        max-height: 85vh;
+      }
+      .view-image {
+        min-height: 220px;
+        width: 100%;
+      }
+      .view-body {
+        width: 100%;
+      }
+    }
+
+    /* Blog scoped overrides to beat index.css */
+    .blog-page .banner-blog {
+      margin-top: 80px;
+      min-height: 70vh;
+    }
+    .blog-page main {
+      width: 100%;
+    }
+    .blog-page .blog-grid {
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+    .blog-page .blog-card {
+      border: 1px solid #e8e8f2;
+      background: #fff;
+    }
+    .blog-page .blog-body {
+      color: #000;
+    }
+    .blog-page .blog-actions button {
+      color: #fff;
+    }
+    @media (max-width: 640px) {
+      .blog-page .banner-blog {
+        margin-top: 60px;
+        min-height: 60vh;
+        padding: 70px 14px 90px;
+      }
+      .blog-page .blog-grid {
+        padding: 0 12px;
+        margin: 40px auto 70px;
+      }
+      .blog-page .blog-card {
+        border-radius: 12px;
+      }
+      .blog-page .blog-actions {
+        gap: 8px;
+      }
+      .blog-page .blog-actions button {
+        min-width: 100px;
+        padding: 8px 12px;
+      }
+      .blog-page .modal-box,
+      .blog-page #viewModal .modal-box {
+        max-width: 94vw;
+      }
+      .blog-page .view-box {
+        gap: 10px;
+        flex-direction: column;
+      }
+      /* View modal mobile adjustments */
+      #viewModal {
+        align-items: center;
+        padding: 12px 10px;
+      }
+      #viewModal .modal-box {
+        margin-top: 0;
+        max-width: 94vw;
+        max-height: 85vh;
+        padding: 14px;
+      }
+      #viewModal .view-box {
+        gap: 10px;
+        flex-direction: column;
+        max-height: 80vh;
+      }
+      #viewModal .view-image {
+        width: 100%;
+        min-height: 180px;
+        height: clamp(170px, 40vh, 220px);
+      }
+      #viewModal .view-body {
+        width: 100%;
+        padding: 2px 0 8px;
+      }
+    }
+  
+    /* Blog header responsive tweaks */
+    .blog-page header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 24px;
+    }
+    .blog-page header .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .blog-page header .logo img {
+      width: 64px;
+      height: auto;
+    }
+    .blog-page .menu-toggle {
+      margin-left: auto;
+    }
+    @media (max-width: 900px) {
+      .blog-page header {
+        flex-direction: row;
+        padding: 12px 16px;
+      }
+      .blog-page header .logo {
+        flex-direction: row;
+      }
+      .blog-page #nav-menu {
+        top: 0;
+        left: 0;
+      }
+    }
+
+  </style>
+
+</head>
+
+<body class="blog-page">
+
+  <!-- ========== HEADER PROFESIONAL ========== -->
+  <header>
+    <div class="logo">
+      <a href="./index.html" class="logo-link">
+        <img src="./img/BLANCO.png" alt="Logo Ingenierías S.A.S"></a>
+    </div>
+
+    <button id="menu-toggle" class="menu-toggle" aria-label="Abrir menu">&#9776;</button>
+
+    <nav id="nav-menu">
+      <ul id="menu-list">
+        <li><a href="./index.html">Inicio</a></li>
+        <li><a href="./somos/nosotros.html">Quiénes Somos</a></li>
+
+        <li class="dropdown">
+          <a href="#" class="dropdown-toggle">Servicios ▾</a>
+          <ul class="submenu">
+            <li><a href="./servicios/analitica.html">Analítica</a></li>
+            <li><a href="./servicios/basededatos.html">Base de Datos</a></li>
+            <li><a href="./servicios/ciberseguridad.html">Ciberseguridad</a></li>
+            <li><a href="./servicios/inteligencia.html">Inteligencia Artificial</a></li>
+            <li><a href="./servicios/videojuegos.html">Videojuegos</a></li>
+            <li><a href="./servicios/metaverso.html">Metaverso</a></li>
+            <li><a href="./servicios/realidadvirtual.html">Realidad Virtual</a></li>
+            <li><a href="./servicios/programacion.html">Programación</a></li>
+          </ul>
+        </li>
+        <li><a href="./somos/perfiles.html">Perfiles</a></li>
+        <li><a href="./blog.html">Blog</a></li>
+        <li><a href="./inicio/Contacto.html">Contáctanos</a></li>
+      </ul>
+    </nav>
+
+    <div id="menu-overlay"></div>
+  </header>
+
+    <!-- ========== BANNER ========== -->
+  <section class="banner-blog">
+    <div class="banner-kicker">BLOG</div>
+    <h2>NUEVAS TENDENCIAS TECNOLOGICAS</h2>
+    <p>Explora articulos sobre inteligencia artificial, ciberseguridad, datos, software y mas tecnologias emergentes.</p>
+  </section>
+
+  <!-- ========== PANEL DE BLOGS ========== -->
+  <main>
+    <div id="listaBlogs" class="blog-grid"></div>
+  </main>
+
+  <button id="btnCrear" class="btn-flotante">+</button>
+
+  <!-- MODAL CREAR / EDITAR -->
+  <div id="modalBlog" class="modal">
+    <div class="modal-box">
+
+    <!-- BOTÓN DE CERRAR -->
+    <button class="modal-close" type="button">X</button>
+
+      <h2 id="modalTitulo">Crear Blog</h2>
+
+      <input type="hidden" id="blogId">
+
+      <label>Titulo</label>
+      <input type="text" id="tituloBlog">
+
+      <label>Imagen (archivo)</label>
+      <input type="file" id="imagenBlog" accept="image/*">
+
+      <label>Descripcion</label>
+      <textarea id="descripcionBlog"></textarea>
+
+      <label>Contrasena</label>
+      <input type="password" id="passwordBlog">
+
+      <div class="modal-btns">
+        <button class="btn-cancelar" type="button">Cancelar</button>
+        <button class="btn-guardar" type="button">Guardar Blog</button>
+        <button class="btn-accion" type="button">Eliminar</button>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL VER BLOG -->
+  <div id="viewModal" class="modal">
+    <div class="modal-box view-box">
+      <button class="modal-close view-close" type="button">X</button>
+      <div class="view-image">
+        <img id="viewImage" src="" alt="Blog">
+      </div>
+      <div class="view-body">
+        <h3 id="viewTitle"></h3>
+        <p id="viewDesc"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== FOOTER PROFESIONAL ========== -->
+  <footer class="footer-card">
+    <div class="footer-left">
+      <img src="./img/BLANCO.png" alt="Logo Ingenierías S.A.S" class="footer-logo">
+    </div>
+
+    <div class="footer-center">
+      <h3>Ingeniera S.A.S</h3>
+      <p class="linea-info">✉️ tecnologias@ingenieriassas.com</p>
+    </div>
+
+    <div class="footer-right">
+      <p class="linea-info">📞 +57 320 3685345</p>
+      <p class="linea-info">🌐 www.ingenieriassas.com</p>
+      <p class="linea-info">🏢 Calle 169 No. 45A-96</p>
+    </div>
+  </footer>
+
+  <div class="footer-bottom">
+    © 2025 Ingenierías S.A.S - Todos los derechos reservados
+  </div>
+
+  <script src="inicio/index.js"></script>
+  <script src="blog.js"></script>
+  <script src="shared-header.js" defer></script>
+</body>
+</html>
